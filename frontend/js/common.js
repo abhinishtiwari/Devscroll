@@ -503,14 +503,20 @@ function initCollapsibleSidebar() {
     headerRow.appendChild(closeBtn);
   }
 
-  // Floating top-left button to open sidebar when hidden
+  // Persistent top-left Brand Dock (Menu icon + Logo + "Dev Scroll") when sidebar is hidden
   if (!document.querySelector(".sidebar-toggle-fab")) {
     const openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.className = "sidebar-toggle-fab";
-    openBtn.title = "Open menu (M)";
-    openBtn.setAttribute("aria-label", "Open navigation menu");
-    openBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`;
+    openBtn.title = "Open Dev Scroll menu (M)";
+    openBtn.setAttribute("aria-label", "Open Dev Scroll navigation menu");
+    openBtn.innerHTML = `
+      <span class="fab-menu-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="15" y2="17"/></svg>
+      </span>
+      <img src="/assets/logo.svg" alt="" class="fab-brand-logo" />
+      <span class="fab-brand-text">Dev Scroll</span>
+    `;
     openBtn.addEventListener("click", () => {
       document.body.classList.add("nav-open");
     });
@@ -537,11 +543,379 @@ function initCollapsibleSidebar() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Shared Full Repository Detail Renderer + Zero-Reload In-Page Detail Overlay
+   Keeps Scroll Feed & Explore DOM + scroll position 100% intact on Back!
+   -------------------------------------------------------------------------- */
+function renderLanguageBreakdownBars(languages) {
+  const entries = Object.entries(languages || {});
+  if (!entries.length) {
+    return `<p style="color:var(--text-muted);font-size:0.85rem;">Language breakdown unavailable.</p>`;
+  }
+  const total = entries.reduce((acc, [, bytes]) => acc + Number(bytes || 0), 0) || 1;
+  const segments = entries
+    .slice(0, 6)
+    .map(([lang, bytes]) => {
+      const pct = Math.max(1.5, (Number(bytes) / total) * 100);
+      return `<span style="width:${pct.toFixed(1)}%;background:${getLanguageColor(lang)};" title="${escapeHtml(lang)}"></span>`;
+    })
+    .join("");
+  const labels = entries
+    .slice(0, 6)
+    .map(([lang, bytes]) => {
+      const pct = ((Number(bytes) / total) * 100).toFixed(1);
+      return `
+        <span class="lang-pill">
+          <span class="lang-dot" style="background:${getLanguageColor(lang)}"></span>
+          ${escapeHtml(lang)} <span style="color:var(--text-muted)">${pct}%</span>
+        </span>
+      `;
+    })
+    .join("");
+  return `<div class="lang-bar">${segments}</div><div class="pill-row">${labels}</div>`;
+}
+
+function renderRepositoryDetailInto(container, repo, options = {}) {
+  const s = repo.summary || {};
+  const ghUrl = safeExternalUrl(repo.html_url);
+  const ownerUrl = safeExternalUrl(repo.owner.html_url, ghUrl);
+  const translatedFrom = repo.translated_from || s.translated_from;
+  const backLabel = options.backLabel || "← Back to Scroll Feed";
+
+  container.innerHTML = `
+    <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="btn btn-secondary" data-role="detail-back-btn">${escapeHtml(backLabel)}</button>
+      <a class="btn btn-primary" href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer">
+        View Original on GitHub ↗
+      </a>
+    </div>
+
+    <section class="detail-hero">
+      <div class="reel-meta-row">
+        <a class="owner-badge" href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer">
+          <img class="owner-avatar" src="${escapeHtml(safeExternalUrl(repo.owner.avatar_url, ""))}" alt="${escapeHtml(repo.owner.login)}" />
+          <span class="owner-name">@${escapeHtml(repo.owner.login)} · ${escapeHtml(repo.owner.type)}</span>
+        </a>
+        <div class="pill-row">
+          ${repo.language ? `<span class="lang-pill"><span class="lang-dot" style="background:${getLanguageColor(repo.language)}"></span>${escapeHtml(repo.language)}</span>` : ""}
+          <span class="diff-pill diff-${escapeHtml(s.difficulty_level || "Intermediate")}">${escapeHtml(s.difficulty_level || "Intermediate")}</span>
+          ${repo.license_name ? `<span class="lang-pill">${escapeHtml(repo.license_name)}</span>` : ""}
+          ${translatedFrom ? `<span class="translated-pill">🌐 Translated from ${escapeHtml(translatedFrom)}</span>` : ""}
+        </div>
+      </div>
+
+      <h1 class="page-title" style="margin-top:14px;">${escapeHtml(repo.full_name)}</h1>
+      <p style="color:var(--text-secondary);font-size:1.03rem;margin-top:8px;">
+        ${escapeHtml(repo.description || s.what_is_it || "")}
+      </p>
+
+      ${
+        repo.topics && repo.topics.length
+          ? `<div class="topics-strip" style="margin-top:14px;max-height:none;">
+              ${repo.topics
+                .map(
+                  (t) =>
+                    `<a class="topic-chip" href="/explore.html?q=${encodeURIComponent(t)}">#${escapeHtml(t)}</a>`
+                )
+                .join("")}
+             </div>`
+          : ""
+      }
+
+      <div class="detail-stat-cards">
+        <div class="mini-stat-card">
+          <div class="mini-stat-value" style="color:var(--star-color);">★ ${repo.stars.toLocaleString()}</div>
+          <div class="mini-stat-label">GitHub Stars</div>
+        </div>
+        <div class="mini-stat-card">
+          <div class="mini-stat-value" style="color:var(--accent-secondary);">⑂ ${repo.forks.toLocaleString()}</div>
+          <div class="mini-stat-label">Forks</div>
+        </div>
+        <div class="mini-stat-card">
+          <div class="mini-stat-value">${repo.open_issues.toLocaleString()}</div>
+          <div class="mini-stat-label">Open Issues</div>
+        </div>
+        <div class="mini-stat-card">
+          <div class="mini-stat-value">${formatRelativeDate(repo.pushed_at || repo.updated_at)}</div>
+          <div class="mini-stat-label">Last Updated</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-columns">
+      <section class="panel-card">
+        <div class="panel-title">
+          <span>Visual Project Summary</span>
+          <button type="button" class="regen-inline-btn" data-role="detail-regen-btn">↻ Refresh Summary</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div class="visual-hero-summary">
+            <div class="visual-eyebrow"><span>✦ Overview</span></div>
+            <p style="font-size:0.95rem;color:var(--text-primary);line-height:1.55;">${escapeHtml(s.project_explanation || "")}</p>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-box">
+              <div class="insight-label">🎯 Purpose &amp; Problem Solved</div>
+              <div class="insight-text" style="-webkit-line-clamp:unset;">${escapeHtml(s.problem_solved || "")}</div>
+            </div>
+            <div class="insight-box">
+              <div class="insight-label">⚙️ What It Actually Does</div>
+              <div class="insight-text" style="-webkit-line-clamp:unset;">${escapeHtml(s.what_it_does || "")}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="insight-label" style="margin-bottom:8px;">⚡ Key Features</div>
+            <div class="features-visual-grid">
+              ${(s.main_features || [])
+                .map(
+                  (f, idx) => `
+                  <div class="feature-visual-chip">
+                    <span class="feature-icon-badge">${idx + 1}</span>
+                    <span style="-webkit-line-clamp:unset;">${escapeHtml(f)}</span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="insight-box">
+            <div class="insight-label">👥 Who Should Use It</div>
+            <div class="insight-text" style="-webkit-line-clamp:unset;">${escapeHtml(s.target_audience || "")}</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <section class="panel-card">
+          <div class="panel-title"><span>Languages &amp; Tech Stack</span></div>
+          ${renderLanguageBreakdownBars(repo.languages)}
+          ${
+            s.technologies && s.technologies.length
+              ? `<div style="margin-top:16px;">
+                  <div class="insight-label" style="margin-bottom:8px;">Detected Stack</div>
+                  <div class="pill-row">
+                    ${s.technologies.map((t) => `<span class="lang-pill">${escapeHtml(t)}</span>`).join("")}
+                  </div>
+                 </div>`
+              : ""
+          }
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">
+            <span>Top Contributors</span>
+            ${repo.contributors_count ? `<span style="font-size:0.78rem;color:var(--text-muted);">${repo.contributors_count.toLocaleString()} total</span>` : ""}
+          </div>
+          ${
+            repo.contributors && repo.contributors.length
+              ? `<div style="display:flex;flex-direction:column;gap:9px;">
+                  ${repo.contributors
+                    .map(
+                      (c) => `
+                      <a href="${escapeHtml(safeExternalUrl(c.html_url, ghUrl))}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:6px 9px;border-radius:8px;background:var(--bg-soft-box);">
+                        <span style="display:inline-flex;align-items:center;gap:10px;">
+                          <img src="${escapeHtml(safeExternalUrl(c.avatar_url, ""))}" alt="${escapeHtml(c.login)}" style="width:26px;height:26px;border-radius:50%;" />
+                          <span style="font-family:var(--font-mono);font-size:0.83rem;">@${escapeHtml(c.login)}</span>
+                        </span>
+                        <span style="font-size:0.75rem;color:var(--text-muted);">${c.contributions.toLocaleString()} commits</span>
+                      </a>
+                    `
+                    )
+                    .join("")}
+                 </div>`
+              : `<p style="color:var(--text-muted);font-size:0.85rem;">Contributor breakdown unavailable.</p>`
+          }
+        </section>
+      </div>
+    </div>
+
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>Project Documentation (README)</span>
+        <a class="btn btn-secondary" href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer">
+          Original Repository on GitHub ↗
+        </a>
+      </div>
+      ${renderSafeMarkdown(repo.readme_content, repo.full_name, repo.default_branch)}
+    </section>
+  `;
+
+  container.querySelector('[data-role="detail-back-btn"]')?.addEventListener("click", () => {
+    if (typeof options.onBack === "function") options.onBack();
+  });
+
+  container.querySelector('[data-role="detail-regen-btn"]')?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.textContent = "Refreshing...";
+    btn.disabled = true;
+    try {
+      const [owner, name] = repo.full_name.split("/");
+      repo.summary = await apiRequest(
+        `/api/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/summary`,
+        { method: "POST" }
+      );
+      renderRepositoryDetailInto(container, repo, options);
+      showToast("Summary refreshed");
+    } catch (err) {
+      btn.textContent = "↻ Refresh Summary";
+      btn.disabled = false;
+      showToast(err.message);
+    }
+  });
+}
+
+function initZeroReloadDetailOverlay() {
+  // Only intercept on feed / explore pages (not when already on standalone /repository.html)
+  if (document.getElementById("repo-detail-root")) return;
+
+  let overlay = document.getElementById("devscroll-detail-overlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "devscroll-detail-overlay";
+    overlay.className = "detail-modal-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = `<div class="page-container" id="devscroll-detail-overlay-body"></div>`;
+    document.body.appendChild(overlay);
+  }
+  const bodyEl = document.getElementById("devscroll-detail-overlay-body");
+  const baseTitle = document.title;
+  const isExplore = window.location.pathname.includes("explore");
+  let activeAbort = null;
+  let modalOpen = false;
+
+  function closeOverlay(fromPopState = false) {
+    if (!modalOpen) return;
+    modalOpen = false;
+    if (activeAbort) activeAbort.abort();
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("detail-overlay-open");
+    document.title = baseTitle;
+    if (!fromPopState && window.history.state && window.history.state.devScrollModal) {
+      window.history.back();
+    }
+  }
+
+  async function openOverlay(fullName, pushHistory = true) {
+    if (!fullName || !fullName.includes("/")) return;
+    if (activeAbort) activeAbort.abort();
+    activeAbort = new AbortController();
+
+    // Close quick README drawer cleanly if open
+    document.getElementById("drawer-backdrop")?.classList.remove("open");
+    document.getElementById("quick-drawer")?.classList.remove("open");
+
+    modalOpen = true;
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    overlay.scrollTop = 0;
+    document.body.classList.add("detail-overlay-open");
+    document.title = `${fullName} — Dev Scroll`;
+
+    if (pushHistory) {
+      window.history.pushState(
+        { devScrollModal: true, repo: fullName },
+        "",
+        `/repository.html?repo=${encodeURIComponent(fullName)}`
+      );
+    }
+
+    bodyEl.innerHTML = `
+      <div style="margin-bottom:18px;">
+        <button type="button" class="btn btn-secondary" id="overlay-instant-back">${isExplore ? "← Back to Explore" : "← Back to Scroll Feed"}</button>
+      </div>
+      <div class="skeleton-pulse" style="height:220px;margin-bottom:20px;"></div>
+      <div class="detail-columns">
+        <div class="skeleton-pulse" style="height:340px;"></div>
+        <div class="skeleton-pulse" style="height:340px;"></div>
+      </div>
+    `;
+    document.getElementById("overlay-instant-back")?.addEventListener("click", () => closeOverlay(false));
+
+    try {
+      const [owner, repo] = fullName.split("/");
+      const detail = await apiRequest(
+        `/api/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+        { signal: activeAbort.signal }
+      );
+      if (activeAbort.signal.aborted) return;
+      renderRepositoryDetailInto(bodyEl, detail, {
+        backLabel: isExplore ? "← Back to Explore" : "← Back to Scroll Feed",
+        onBack: () => closeOverlay(false),
+      });
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      bodyEl.innerHTML = `
+        <div class="empty-state">
+          <h3>Could not load ${escapeHtml(fullName)}</h3>
+          <p style="color:var(--text-secondary);margin:10px 0 20px;">${escapeHtml(err.message)}</p>
+          <button type="button" class="btn btn-primary" id="overlay-err-back">← Go Back</button>
+        </div>
+      `;
+      document.getElementById("overlay-err-back")?.addEventListener("click", () => closeOverlay(false));
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href*="/repository.html"], a[href*="/repository?"]');
+    if (!link || link.target === "_blank") return;
+    try {
+      const parsed = new URL(link.href, window.location.origin);
+      const repoParam = (parsed.searchParams.get("repo") || "").trim();
+      if (repoParam && repoParam.includes("/")) {
+        e.preventDefault();
+        openOverlay(repoParam, true);
+      }
+    } catch (_) {}
+  });
+
+  window.addEventListener("popstate", (e) => {
+    if (e.state && e.state.devScrollModal && e.state.repo) {
+      openOverlay(e.state.repo, false);
+    } else if (modalOpen) {
+      closeOverlay(true);
+    }
+  });
+
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (modalOpen && e.key === "Escape") {
+        e.stopImmediatePropagation();
+        closeOverlay(false);
+      }
+    },
+    true
+  );
+}
+
+/* --------------------------------------------------------------------------
+   15-Second Keep-Alive Heartbeat (Prevents Render Free Tier Sleep)
+   -------------------------------------------------------------------------- */
+function startKeepAliveHeartbeat() {
+  if (window.location.protocol === "file:") return;
+  const ping = () => {
+    fetch(`${API_BASE}/api/ping?t=${Date.now()}`, {
+      method: "GET",
+      cache: "no-store",
+      keepalive: true,
+    }).catch(() => {});
+  };
+  setInterval(ping, 15000);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") || getInitialTheme());
   document.querySelectorAll("[data-action='toggle-theme']").forEach((btn) => {
     btn.addEventListener("click", toggleTheme);
   });
   initCollapsibleSidebar();
+  initZeroReloadDetailOverlay();
+  startKeepAliveHeartbeat();
   refreshShellStatus();
 });

@@ -125,6 +125,13 @@ def test_dev_scroll_pages_and_removed_routes(db_and_client):
     assert body["platform"] == "Dev Scroll"
     assert body["universal_translation"] is True
 
+    ping_res = client.get("/api/ping")
+    assert ping_res.status_code == 200
+    assert ping_res.json()["ok"] is True
+
+    assert client.get("/robots.txt").status_code == 200
+    assert client.get("/sitemap.xml").status_code == 200
+
 
 def test_scroll_feed_and_search(db_and_client):
     _, client = db_and_client

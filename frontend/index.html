@@ -33,11 +33,12 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body class="reels-lock">
-  <!-- Mobile Top Header with Instant Theme Toggle -->
+  <!-- Mobile Top Header with Instant Theme Toggle & Reels Badge -->
   <header class="mobile-topbar">
     <a href="/index.html" class="mobile-brand">
       <img src="/assets/logo.svg" alt="Dev Scroll" />
       <span>Dev Scroll</span>
+      <span class="reels-pill-tag">Reels</span>
     </a>
     <button type="button" class="mobile-theme-btn" data-action="toggle-theme" aria-label="Toggle Dark or Light Mode">
       <span data-theme-icon>☀️</span>
@@ -90,6 +91,18 @@
 
     <!-- Main Continuous Vertical Scroll Stage -->
     <main class="main-stage">
+      <!-- Instagram Reels-Style Persistent Top Header -->
+      <div class="reels-top-header" aria-label="Reels Feed Header">
+        <div class="reels-header-inner">
+          <span class="reels-header-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            Reels
+          </span>
+          <span class="reels-header-divider"></span>
+          <span class="reels-header-sub">Open Source</span>
+        </div>
+      </div>
+
       <div id="reels-viewport" class="reels-viewport" aria-live="polite"></div>
 
       <!-- Desktop Up/Down Stepper -->

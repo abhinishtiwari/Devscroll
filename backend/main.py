@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import os
+import time
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
@@ -20,15 +24,43 @@ from backend.models import AISummary, Repository
 from backend.routers import repositories
 
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
+KEEP_ALIVE_INTERVAL = max(10, int(os.getenv("KEEP_ALIVE_INTERVAL_SECONDS", "14")))
+
+
+async def _render_keep_alive_loop() -> None:
+    """Ping the public Render URL (or local /api/ping) every ~14s so Render stays awake."""
+    await asyncio.sleep(5)
+    async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
+        while True:
+            target_base = (
+                os.getenv("RENDER_EXTERNAL_URL")
+                or os.getenv("PUBLIC_APP_URL")
+                or ""
+            ).strip().rstrip("/")
+            if target_base:
+                try:
+                    await client.get(
+                        f"{target_base}/api/ping",
+                        headers={"User-Agent": "DevScroll-KeepAlive/1.0"},
+                    )
+                except Exception:
+                    pass
+            await asyncio.sleep(KEEP_ALIVE_INTERVAL)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize SQLite schema and clean expired cache entries on startup."""
+    """Initialize SQLite schema, clean expired cache entries, and start Render keep-alive."""
     init_db()
     with SessionLocal() as db:
         purge_expired_cache(db)
-    yield
+    keep_alive_task = asyncio.create_task(_render_keep_alive_loop())
+    try:
+        yield
+    finally:
+        keep_alive_task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await keep_alive_task
 
 
 app = FastAPI(
@@ -60,6 +92,12 @@ async def security_headers_middleware(request: Request, call_next):
 
 
 app.include_router(repositories.router)
+
+
+@app.api_route("/api/ping", methods=["GET", "HEAD"], tags=["System"])
+async def keep_alive_ping() -> dict:
+    """Ultra-lightweight heartbeat endpoint polled every 15s to prevent Render sleep."""
+    return {"ok": True, "platform": "Dev Scroll", "ts": int(time.time())}
 
 
 @app.get("/api/status", tags=["System"])

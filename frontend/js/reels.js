@@ -265,8 +265,78 @@
     } catch (_) {}
   }
 
+  const FEED_SNAPSHOT_KEY = "devscroll_feed_snapshot_v1";
+
+  function saveFeedSnapshot() {
+    try {
+      sessionStorage.setItem(
+        FEED_SNAPSHOT_KEY,
+        JSON.stringify({
+          seed: state.seed,
+          page: state.page,
+          hasMore: state.hasMore,
+          items: state.items,
+          activeIndex: state.activeIndex,
+          enriched: Array.from(state.enrichedSet),
+        })
+      );
+    } catch (_) {}
+  }
+
+  function tryRestoreFeedSnapshot(pinnedRepo) {
+    if (pinnedRepo) return false;
+    const navEntry = performance.getEntriesByType?.("navigation")?.[0];
+    const navType = navEntry?.type || "";
+    const qs = new URLSearchParams(window.location.search);
+    const shouldRestore = navType === "back_forward" || qs.get("restore") === "1";
+    if (!shouldRestore) return false;
+
+    try {
+      const raw = sessionStorage.getItem(FEED_SNAPSHOT_KEY);
+      if (!raw) return false;
+      const snap = JSON.parse(raw);
+      if (!snap || !Array.isArray(snap.items) || !snap.items.length) return false;
+
+      state.seed = snap.seed || state.seed;
+      state.page = snap.page || 2;
+      state.hasMore = Boolean(snap.hasMore);
+      state.items = snap.items;
+      state.activeIndex = Math.min(Math.max(0, Number(snap.activeIndex || 0)), snap.items.length - 1);
+      state.enrichedSet = new Set(snap.enriched || []);
+
+      initObserver();
+      viewport.innerHTML = "";
+      state.items.forEach((repo, idx) => {
+        const slideEl = createReelSlideElement(repo, idx);
+        if (idx === state.activeIndex) slideEl.classList.add("is-active");
+        viewport.appendChild(slideEl);
+        slideObserver.observe(slideEl);
+      });
+
+      if (qs.get("restore") === "1") {
+        window.history.replaceState(null, "", "/index.html");
+      }
+
+      requestAnimationFrame(() => {
+        const targetEl = viewport.querySelector(`.reel-slide[data-index="${state.activeIndex}"]`);
+        if (targetEl) {
+          viewport.style.scrollBehavior = "auto";
+          targetEl.scrollIntoView({ behavior: "auto", block: "start" });
+          requestAnimationFrame(() => {
+            viewport.style.scrollBehavior = "";
+          });
+        }
+        onActiveSlideChanged(state.activeIndex);
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function onActiveSlideChanged(index) {
     state.activeIndex = index;
+    saveFeedSnapshot();
 
     if (state.items[index]) lazyEnrichRepository(state.items[index]);
     if (state.items[index + 1]) lazyEnrichRepository(state.items[index + 1]);
@@ -310,6 +380,7 @@
 
       state.hasMore = Boolean(res.has_more);
       state.page += 1;
+      saveFeedSnapshot();
 
       if (reset && viewport.firstElementChild) {
         viewport.scrollTop = 0;
@@ -392,7 +463,9 @@
     const qs = new URLSearchParams(window.location.search);
     const pinnedRepo = (qs.get("repo") || "").trim();
 
-    await loadMoreRepositories(true);
+    if (!tryRestoreFeedSnapshot(pinnedRepo)) {
+      await loadMoreRepositories(true);
+    }
 
     if (pinnedRepo && pinnedRepo.includes("/") && !state.items.some((r) => r.full_name.toLowerCase() === pinnedRepo.toLowerCase())) {
       try {

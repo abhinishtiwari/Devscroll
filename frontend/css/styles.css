@@ -220,31 +220,62 @@ body.nav-open .side-nav {
 
 .sidebar-toggle-fab {
   position: fixed;
-  top: 18px;
+  top: 16px;
   left: 18px;
   z-index: 65;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--bg-card-solid);
+  height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: 14px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   box-shadow: var(--shadow-panel);
   display: inline-flex;
   align-items: center;
+  gap: 9px;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.sidebar-toggle-fab .fab-menu-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-pill);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  transition: opacity 0.2s ease, transform 0.2s ease, background 0.18s ease;
+  color: var(--text-secondary);
+}
+
+.sidebar-toggle-fab .fab-brand-logo {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.sidebar-toggle-fab .fab-brand-text {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .sidebar-toggle-fab:hover {
   background: var(--bg-elevated);
+  border-color: var(--border-accent);
   transform: translateY(-1px);
+}
+
+.sidebar-toggle-fab:hover .fab-menu-icon {
+  color: var(--text-primary);
 }
 
 body.nav-open .sidebar-toggle-fab {
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.9);
+  transform: scale(0.94);
 }
 
 .side-nav-backdrop {
@@ -507,6 +538,91 @@ body.nav-open .side-nav-backdrop {
   display: none;
 }
 
+.reels-pill-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-hero-summary);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-primary);
+}
+
+/* Instagram Reels-Style Persistent Floating Top Header */
+.reels-top-header {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 52;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.reels-header-inner {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-panel);
+}
+
+.reels-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.reels-header-title svg {
+  color: var(--accent-primary);
+}
+
+.reels-header-divider {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.reels-header-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Zero-Reload In-Page Repository Detail Overlay */
+.detail-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--bg-canvas);
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.detail-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
 .reel-slide {
   height: 100dvh;
   width: 100%;
@@ -515,7 +631,7 @@ body.nav-open .side-nav-backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 26px 24px;
+  padding: 64px 24px 22px;
   position: relative;
   transform-style: preserve-3d;
 }
@@ -526,7 +642,7 @@ body.nav-open .side-nav-backdrop {
   gap: 16px;
   width: 100%;
   max-width: 740px;
-  height: min(820px, calc(100dvh - 52px));
+  height: min(800px, calc(100dvh - 86px));
   perspective: 1200px;
 }
 
@@ -1490,7 +1606,8 @@ body.nav-open .side-nav-backdrop {
 @media (max-width: 860px) {
   .side-nav,
   .sidebar-toggle-fab,
-  .side-nav-backdrop {
+  .side-nav-backdrop,
+  .reels-top-header {
     display: none !important;
   }
   .mobile-topbar {
