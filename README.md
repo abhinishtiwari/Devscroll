@@ -5,14 +5,14 @@
 <br />
 <br />
 
-[![Live on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20Space-Dev%20Scroll-6366F1?style=for-the-badge&labelColor=0B1120)](https://abhinishtiwari-dev-scroll.hf.space)
+[![Live on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20Space-Dev%20Scroll-6366F1?style=for-the-badge&labelColor=0B1120)](https://abhinishtiwari-devscroll.hf.space)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Devscroll-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinishtiwari/Devscroll)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![3D CSS & Vanilla JS](https://img.shields.io/badge/3D%20Perspective%20UI-22D3EE?style=for-the-badge&logo=css3&logoColor=0B1120)](#)
 [![Docker Ready](https://img.shields.io/badge/Docker-Port%207860-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
 
 <p align="center">
-  <b><a href="https://abhinishtiwari-dev-scroll.hf.space">🚀 Launch Live App</a></b>
+  <b><a href="https://abhinishtiwari-devscroll.hf.space">🚀 Launch Live App</a></b>
   &nbsp;•&nbsp;
   <a href="#-3d-interface-showcase">🧊 3D Showcase</a>
   &nbsp;•&nbsp;
