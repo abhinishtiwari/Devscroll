@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" fill="none">
+  <defs>
+    <linearGradient id="showcase-bg" x1="0" y1="0" x2="1200" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#080D19"/>
+    </linearGradient>
+
+    <radialGradient id="center-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 245) scale(480 230)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+
+    <filter id="card-drop" x="-20%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020617" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="470" rx="26" fill="url(#showcase-bg)"/>
+  <rect width="1200" height="470" rx="26" fill="url(#center-aura)"/>
+
+  <!-- Section Eyebrow -->
+  <text x="600" y="42" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" letter-spacing="2.2" fill="#818CF8">MULTI-SURFACE 3D INTERFACE SHOWCASE</text>
+  <text x="600" y="70" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">Obsidian Dark Mode  •  Mobile Vertical Snap Feed  •  Alabaster Light &amp; Webpage Docs</text>
+
+  <!-- ================= LEFT 3D TILTED CARD: DARK THEME EXPLORE & SIDEBAR ================= -->
+  <g filter="url(#card-drop)" transform="translate(56, 114) rotate(-4)">
+    <!-- 3D Extruded Depth -->
+    <rect x="-8" y="10" width="330" height="305" rx="22" fill="#1E1B4B"/>
+    <rect x="0" y="0" width="330" height="305" rx="22" fill="#0D1424" stroke="#4F46E5" stroke-opacity="0.55" stroke-width="1.6"/>
+
+    <!-- Top Window Dots + Label -->
+    <circle cx="24" cy="24" r="4.5" fill="#F43F5E"/>
+    <circle cx="39" cy="24" r="4.5" fill="#F59E0B"/>
+    <circle cx="54" cy="24" r="4.5" fill="#10B981"/>
+    <text x="186" y="28" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#818CF8">🌙 Obsidian Dark Theme</text>
+
+    <!-- Floating Hidden-by-Default Menu Button Preview -->
+    <rect x="20" y="46" width="34" height="34" rx="10" fill="#162038" stroke="#334155"/>
+    <line x1="29" y1="58" x2="45" y2="58" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="29" y1="63" x2="45" y2="63" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="29" y1="68" x2="41" y2="68" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="64" y="46" width="244" height="34" rx="10" fill="#131C31" stroke="#1E293B"/>
+    <text x="80" y="67" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#94A3B8">🔍 Search repositories in English...</text>
+
+    <!-- Mini 3D Repo Card Preview 1 -->
+    <rect x="20" y="94" width="288" height="92" rx="14" fill="#131D35" stroke="#6366F1" stroke-opacity="0.4"/>
+    <text x="36" y="118" font-family="Inter, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#F8FAFC">shadcn-ui / ui</text>
+    <text x="246" y="118" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FBBF24">★ 82k</text>
+    <text x="36" y="140" font-family="Inter, -apple-system, sans-serif" font-size="11.5" fill="#94A3B8">Accessible, customizable components built</text>
+    <text x="36" y="157" font-family="Inter, -apple-system, sans-serif" font-size="11.5" fill="#94A3B8">with Radix UI and Tailwind CSS.</text>
+
+    <!-- Mini 3D Repo Card Preview 2 -->
+    <rect x="20" y="198" width="288" height="86" rx="14" fill="#10182B" stroke="#1E293B"/>
+    <text x="36" y="222" font-family="Inter, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#F8FAFC">ollama / ollama</text>
+    <text x="242" y="222" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#22D3EE">Go • AI</text>
+    <text x="36" y="244" font-family="Inter, -apple-system, sans-serif" font-size="11.5" fill="#94A3B8">Get up and running with Llama 3, DeepSeek,</text>
+    <text x="36" y="261" font-family="Inter, -apple-system, sans-serif" font-size="11.5" fill="#94A3B8">Mistral, and Gemma locally in seconds.</text>
+  </g>
+
+  <!-- ================= RIGHT 3D TILTED CARD: ALABASTER LIGHT WEBPAGE README ================= -->
+  <g filter="url(#card-drop)" transform="translate(816, 102) rotate(4)">
+    <!-- 3D Extruded Depth -->
+    <rect x="8" y="10" width="330" height="305" rx="22" fill="#334155"/>
+    <rect x="0" y="0" width="330" height="305" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+    <!-- Header -->
+    <rect x="20" y="18" width="144" height="24" rx="12" fill="#EEF2FF"/>
+    <text x="32" y="34" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#4F46E5">☀️ Light Webpage Docs</text>
+    <text x="228" y="34" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F766E">EN Translated ✓</text>
+
+    <!-- Formatted Webpage README Preview -->
+    <text x="22" y="68" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="900" fill="#0F172A">Quick Installation Guide</text>
+    <line x1="22" y1="78" x2="308" y2="78" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <!-- Callout Alert -->
+    <rect x="22" y="90" width="286" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+    <rect x="22" y="90" width="5" height="46" rx="2.5" fill="#3B82F6"/>
+    <text x="36" y="110" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">NOTE — Zero-Quota Raw Fetch</text>
+    <text x="36" y="126" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#334155">Renders tables, badges, alerts &amp; code safely.</text>
+
+    <!-- Copyable Code Card -->
+    <rect x="22" y="148" width="286" height="68" rx="12" fill="#0F172A"/>
+    <text x="36" y="170" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">$ docker build -t dev-scroll .</text>
+    <text x="36" y="190" font-family="Consolas, monospace" font-size="11" fill="#A5B4FC">$ docker run -p 7860:7860 dev-scroll</text>
+    <rect x="252" y="156" width="46" height="20" rx="6" fill="#1E293B"/>
+    <text x="262" y="170" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Copy</text>
+
+    <!-- Markdown Table Preview -->
+    <rect x="22" y="228" width="286" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <line x1="22" y1="254" x2="308" y2="254" stroke="#E2E8F0"/>
+    <text x="34" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Platform</text>
+    <text x="138" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Port</text>
+    <text x="218" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Status</text>
+    <text x="34" y="272" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">HF Docker</text>
+    <text x="138" y="272" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">7860</text>
+    <text x="218" y="272" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#059669">● Ready</text>
+  </g>
+
+  <!-- ================= CENTER FOREGROUND: 3D MOBILE REEL VIEWPORT ================= -->
+  <g filter="url(#card-drop)" transform="translate(432, 92)">
+    <animateTransform attributeName="transform" type="translate" values="432,92; 432,84; 432,92" dur="4.8s" repeatCount="indefinite"/>
+
+    <!-- 3D Phone Chassis Bevel -->
+    <rect x="6" y="12" width="336" height="346" rx="34" fill="#1E293B"/>
+    <rect x="0" y="0" width="336" height="346" rx="34" fill="#0B1222" stroke="url(#accent-line)" stroke-width="2.5"/>
+
+    <!-- Dynamic Island Pill -->
+    <rect x="122" y="12" width="92" height="18" rx="9" fill="#020617"/>
+    <circle cx="198" cy="21" r="3.5" fill="#1E293B"/>
+
+    <!-- Reel Card Content Inside Mobile Frame -->
+    <g transform="translate(20, 44)">
+      <circle cx="18" cy="18" r="14" fill="url(#accent-line)"/>
+      <text x="40" y="15" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">@getopenscreen</text>
+      <text x="40" y="32" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">openscreen</text>
+
+      <!-- Hero Summary Block -->
+      <rect x="0" y="46" width="296" height="72" rx="14" fill="#131F3A" stroke="#6366F1" stroke-opacity="0.5"/>
+      <text x="14" y="66" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1" fill="#818CF8">✦ VISUAL SUMMARY</text>
+      <text x="14" y="86" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#F1F5F9">Hardware-accelerated screen studio</text>
+      <text x="14" y="104" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#F1F5F9">with auto-zoom &amp; zero watermarks.</text>
+
+      <!-- How It Works Block -->
+      <rect x="0" y="128" width="296" height="58" rx="14" fill="#0E172C" stroke="#1E293B"/>
+      <text x="14" y="147" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1" fill="#22D3EE">⚙️ HOW IT WORKS</text>
+      <text x="14" y="167" font-family="Inter, -apple-system, sans-serif" font-size="11.5" fill="#94A3B8">Native GPU capture pipeline + FFmpeg export</text>
+
+      <!-- Tags -->
+      <rect x="0" y="198" width="96" height="24" rx="12" fill="#172554"/>
+      <text x="13" y="214" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#93C5FD">#typescript</text>
+
+      <rect x="104" y="198" width="104" height="24" rx="12" fill="#083344"/>
+      <text x="116" y="214" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#67E8F9">#open-source</text>
+
+      <rect x="216" y="198" width="80" height="24" rx="12" fill="#1E1B4B"/>
+      <text x="229" y="214" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#C7D2FE">#desktop</text>
+
+      <!-- Swipe Indicator -->
+      <rect x="0" y="238" width="296" height="42" rx="12" fill="url(#accent-line)"/>
+      <text x="148" y="264" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="#070B14">↑↓ Swipe or Press J / K to Scroll</text>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="468" rx="25" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>
+</svg>

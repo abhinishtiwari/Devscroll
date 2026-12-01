@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Repository Details — Dev Scroll</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="mobile-topbar">
+    <a href="/index.html" class="mobile-brand">
+      <img src="/assets/logo.svg" alt="Dev Scroll" />
+      <span>Dev Scroll</span>
+    </a>
+    <button type="button" class="mobile-theme-btn" data-action="toggle-theme" aria-label="Toggle Dark or Light Mode">
+      <span data-theme-icon>☀️</span>
+    </button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="Primary Navigation">
+      <div>
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/logo.svg" alt="Dev Scroll Logo" class="brand-logo" />
+          <span>
+            <span class="brand-title">Dev Scroll</span>
+            <span class="brand-subtitle">Scroll Open Source</span>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="/index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            <span>Scroll</span>
+          </a>
+          <a href="/explore.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Explore</span>
+          </a>
+          <a href="/about.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>About</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="theme-toggle-btn" data-action="toggle-theme">
+          <span>Theme</span>
+          <span data-theme-label>☀️ Light Mode</span>
+        </button>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="nav-ai-status">Universal English Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <div class="page-container" id="repo-detail-root">
+        <div class="skeleton-pulse" style="height:220px;margin-bottom:20px;"></div>
+        <div class="detail-columns">
+          <div class="skeleton-pulse" style="height:360px;"></div>
+          <div class="skeleton-pulse" style="height:360px;"></div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="mobile-tabbar" aria-label="Mobile Navigation">
+      <a href="/index.html" class="mobile-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+        <span>Scroll</span>
+      </a>
+      <a href="/explore.html" class="mobile-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </a>
+      <a href="/about.html" class="mobile-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>About</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/repository.js"></script>
+</body>
+</html>

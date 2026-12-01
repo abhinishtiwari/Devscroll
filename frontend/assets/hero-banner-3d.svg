@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" fill="none">
+  <defs>
+    <!-- Deep 3D Stage Background -->
+    <linearGradient id="bg-stage" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="48%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+
+    <!-- Volumetric Neon Glows -->
+    <radialGradient id="glow-indigo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(850 250) rotate(15) scale(430 290)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-cyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 150) scale(310 240)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 170) scale(340 240)">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Brand & Metallic Gradients -->
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5B4FC"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+
+    <linearGradient id="title-3d" x1="0%" y1="0%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+
+    <linearGradient id="card-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172036" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0D1425" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <linearGradient id="card-edge-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="card-extrude" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <linearGradient id="grid-fade" x1="600" y1="320" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- 3D Elevation Shadows -->
+    <filter id="shadow-3d" x="-20%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#020617" flood-opacity="0.78"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#6366F1" flood-opacity="0.22"/>
+    </filter>
+
+    <filter id="badge-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#22D3EE" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Canvas -->
+  <rect width="1200" height="520" rx="28" fill="url(#bg-stage)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#glow-indigo)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#glow-left)"/>
+
+  <!-- 3D Perspective Horizon Floor Grid -->
+  <g stroke="url(#grid-fade)" stroke-width="1">
+    <!-- Perspective rays from horizon center (680, 290) -->
+    <line x1="680" y1="290" x2="-80" y2="520"/>
+    <line x1="680" y1="290" x2="120" y2="520"/>
+    <line x1="680" y1="290" x2="310" y2="520"/>
+    <line x1="680" y1="290" x2="495" y2="520"/>
+    <line x1="680" y1="290" x2="680" y2="520"/>
+    <line x1="680" y1="290" x2="865" y2="520"/>
+    <line x1="680" y1="290" x2="1050" y2="520"/>
+    <line x1="680" y1="290" x2="1260" y2="520"/>
+    <!-- Horizontal depth lines -->
+    <line x1="0" y1="355" x2="1200" y2="355" stroke-opacity="0.16"/>
+    <line x1="0" y1="388" x2="1200" y2="388" stroke-opacity="0.24"/>
+    <line x1="0" y1="428" x2="1200" y2="428" stroke-opacity="0.34"/>
+    <line x1="0" y1="474" x2="1200" y2="474" stroke-opacity="0.46"/>
+  </g>
+
+  <!-- Subtle Starfield -->
+  <g fill="#E2E8F0">
+    <circle cx="96" cy="68" r="1.5" fill-opacity="0.45"/>
+    <circle cx="340" cy="54" r="1.2" fill-opacity="0.35"/>
+    <circle cx="560" cy="84" r="1.8" fill-opacity="0.5"/>
+    <circle cx="670" cy="48" r="1.2" fill-opacity="0.3"/>
+    <circle cx="1115" cy="76" r="1.8" fill-opacity="0.55"/>
+    <circle cx="1142" cy="212" r="1.3" fill-opacity="0.35"/>
+  </g>
+
+  <!-- ================= LEFT COLUMN: 3D HERO BRANDING ================= -->
+  <g transform="translate(68, 66)">
+    <!-- 3D Extruded App Icon + Pill Badge -->
+    <g filter="url(#badge-glow)">
+      <!-- Extruded base of icon -->
+      <rect x="4" y="8" width="60" height="60" rx="17" fill="#1E1B4B"/>
+      <rect x="0" y="0" width="60" height="60" rx="17" fill="#0E1528" stroke="url(#brand-grad)" stroke-width="2.5"/>
+      <rect x="15" y="10" width="30" height="40" rx="7" stroke="url(#brand-grad)" stroke-width="2.4"/>
+      <path d="M26 23L37 30L26 37V23Z" fill="url(#brand-grad)"/>
+    </g>
+
+    <!-- Glowing Top Tag -->
+    <rect x="78" y="13" width="268" height="34" rx="17" fill="#111A2E" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="97" cy="30" r="4.5" fill="#22D3EE"/>
+    <text x="111" y="35" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#93C5FD">3D OPEN-SOURCE REELS ENGINE</text>
+
+    <!-- 3D Extruded Main Title -->
+    <text x="3" y="149" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="72" font-weight="900" letter-spacing="-2" fill="#1E1B4B" opacity="0.9">Dev Scroll</text>
+    <text x="0" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="72" font-weight="900" letter-spacing="-2" fill="url(#title-3d)">Dev Scroll</text>
+
+    <!-- Gradient Accent Sub-headline -->
+    <text x="2" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="url(#brand-grad)">Discover GitHub Projects Through Continuous 3D Scrolling</text>
+
+    <!-- Crisp Description -->
+    <text x="2" y="226" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">Swipe through curated open-source repositories with instant visual</text>
+    <text x="2" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">summaries, automatic 50+ language English translation, formatted</text>
+    <text x="2" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">webpage READMEs, and reactive 3D perspective cards.</text>
+
+    <!-- 3D Feature Pills Row -->
+    <g transform="translate(0, 308)">
+      <!-- Pill 1 -->
+      <rect x="0" y="4" width="166" height="42" rx="12" fill="#090E1A"/>
+      <rect x="0" y="0" width="166" height="42" rx="12" fill="#131C31" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">🌐 Universal English</text>
+
+      <!-- Pill 2 -->
+      <rect x="180" y="4" width="162" height="42" rx="12" fill="#090E1A"/>
+      <rect x="180" y="0" width="162" height="42" rx="12" fill="#131C31" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="198" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">🧊 3D Tilt &amp; Snap</text>
+
+      <!-- Pill 3 -->
+      <rect x="356" y="4" width="168" height="42" rx="12" fill="#090E1A"/>
+      <rect x="356" y="0" width="168" height="42" rx="12" fill="#131C31" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="374" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">🌗 Dark &amp; Light UI</text>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT COLUMN: 3D FLOATING REEL DECK ================= -->
+  <g transform="translate(650, 42)">
+    <!-- Back Layer Card (Tilted Depth Stack) -->
+    <g opacity="0.58" transform="translate(118, 26) rotate(7)">
+      <rect x="8" y="12" width="340" height="390" rx="24" fill="#050811"/>
+      <rect x="0" y="0" width="340" height="390" rx="24" fill="#11192C" stroke="#334155" stroke-width="1.5"/>
+      <rect x="24" y="28" width="140" height="14" rx="7" fill="#334155"/>
+      <rect x="24" y="58" width="220" height="22" rx="8" fill="#475569"/>
+      <rect x="24" y="100" width="292" height="92" rx="14" fill="#0B1120" stroke="#1E293B"/>
+    </g>
+
+    <!-- Middle Layer Card -->
+    <g opacity="0.8" transform="translate(62, 16) rotate(3.2)">
+      <rect x="8" y="12" width="352" height="402" rx="24" fill="#090D1A"/>
+      <rect x="0" y="0" width="352" height="402" rx="24" fill="#131D33" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.5"/>
+    </g>
+
+    <!-- Primary Foreground 3D Reel Card (Levitating) -->
+    <g filter="url(#shadow-3d)">
+      <animateTransform attributeName="transform" type="translate" values="16,28; 16,18; 16,28" dur="5s" repeatCount="indefinite"/>
+
+      <!-- 3D Extruded Bottom/Right Bevel -->
+      <rect x="10" y="14" width="376" height="412" rx="26" fill="url(#card-extrude)"/>
+
+      <!-- Main Glassmorphic Surface -->
+      <rect x="0" y="0" width="376" height="412" rx="26" fill="url(#card-surface)" stroke="url(#card-edge-3d)" stroke-width="2"/>
+
+      <!-- Specular Top Highlight -->
+      <line x1="28" y1="1.5" x2="348" y2="1.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+
+      <!-- Repo Owner Header -->
+      <circle cx="38" cy="38" r="15" fill="url(#brand-grad)"/>
+      <text x="33" y="43" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0B1120">⚡</text>
+      <text x="62" y="35" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">@astral-sh / uv</text>
+      <text x="62" y="52" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">uv — Python Packager</text>
+
+      <!-- Language Chip -->
+      <rect x="292" y="24" width="62" height="24" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4"/>
+      <text x="307" y="40" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38BDF8">Rust</text>
+
+      <!-- Visual Summary Box 1: What This Project Does -->
+      <rect x="22" y="74" width="332" height="88" rx="16" fill="#111C35" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="38" y="96" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.1" fill="#818CF8">✦ WHAT THIS PROJECT DOES</text>
+      <text x="38" y="118" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="#E2E8F0">An extremely fast Python package and project</text>
+      <text x="38" y="137" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="#E2E8F0">manager written in Rust — 10–100x faster.</text>
+
+      <!-- Visual Summary Box 2: Purpose & Problem Solved -->
+      <rect x="22" y="174" width="332" height="74" rx="16" fill="#0C1426" stroke="#334155" stroke-width="1"/>
+      <text x="38" y="195" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.1" fill="#22D3EE">🎯 PURPOSE &amp; PROBLEM SOLVED</text>
+      <text x="38" y="216" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#94A3B8">Replaces pip, pip-tools, poetry &amp; virtualenv</text>
+      <text x="38" y="234" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#94A3B8">with one unified, deterministic binary.</text>
+
+      <!-- Key Features Numbered Chips -->
+      <text x="26" y="272" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.1" fill="#A5B4FC">⚡ KEY FEATURES</text>
+
+      <rect x="22" y="282" width="332" height="34" rx="10" fill="#121B2F" stroke="#1E293B"/>
+      <rect x="30" y="289" width="20" height="20" rx="6" fill="#312E81"/>
+      <text x="36.5" y="303" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#A5B4FC">1</text>
+      <text x="60" y="303" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#CBD5E1">Drop-in pip &amp; lockfile resolution in ms</text>
+
+      <rect x="22" y="322" width="332" height="34" rx="10" fill="#121B2F" stroke="#1E293B"/>
+      <rect x="30" y="329" width="20" height="20" rx="6" fill="#164E63"/>
+      <text x="36.5" y="343" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#67E8F9">2</text>
+      <text x="60" y="343" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#CBD5E1">Automatic Python version &amp; tool runner</text>
+
+      <!-- Bottom Card Action Bar -->
+      <text x="26" y="388" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FBBF24">★ 46.2k</text>
+      <text x="96" y="388" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#94A3B8">⑂ 1.3k</text>
+
+      <rect x="216" y="368" width="138" height="30" rx="10" fill="url(#brand-grad)"/>
+      <text x="236" y="387" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#080D1A">📖 Webpage Docs</text>
+    </g>
+
+    <!-- Floating 3D Orbiting Badge: Auto-Translated -->
+    <g filter="url(#badge-glow)">
+      <animateTransform attributeName="transform" type="translate" values="-38,94; -38,84; -38,94" dur="4.2s" repeatCount="indefinite"/>
+      <rect x="0" y="4" width="146" height="40" rx="14" fill="#061224"/>
+      <rect x="0" y="0" width="146" height="40" rx="14" fill="#0F1F38" stroke="#22D3EE" stroke-width="1.5"/>
+      <text x="15" y="25" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#67E8F9">文A → English ✓</text>
+    </g>
+
+    <!-- Floating 3D Orbiting Badge: Random Discovery -->
+    <g filter="url(#badge-glow)">
+      <animateTransform attributeName="transform" type="translate" values="318,325; 318,335; 318,325" dur="4.6s" repeatCount="indefinite"/>
+      <rect x="0" y="4" width="154" height="40" rx="14" fill="#120F2E"/>
+      <rect x="0" y="0" width="154" height="40" rx="14" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="16" y="25" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#C7D2FE">🎲 Fresh Seed Feed</text>
+    </g>
+  </g>
+
+  <!-- Subtle Outer Glass Frame Border -->
+  <rect x="1" y="1" width="1198" height="518" rx="27" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

@@ -1,23 +1,14 @@
----
-title: Dev Scroll
-emoji: 🚀
-colorFrom: indigo
-colorTo: cyan
-sdk: docker
-app_port: 7860
-short_description: 3D vertical scroll discovery for open-source GitHub repos
----
-
 <div align="center">
 
-<img src="./frontend/assets/hero-banner-3d.svg" alt="Dev Scroll — 3D Open-Source GitHub Discovery Banner" width="100%" />
+<img src="frontend/assets/hero-banner-3d.svg" alt="Dev Scroll — 3D Open-Source GitHub Discovery Banner" width="100%" />
 
+<br />
 <br />
 
 [![Live on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20Space-Dev%20Scroll-6366F1?style=for-the-badge&labelColor=0B1120)](https://abhinishtiwari-dev-scroll.hf.space)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Devscroll-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinishtiwari/Devscroll)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![3D CSS & Vanilla JS](https://img.shields.io/badge/3D%20Perspective%20UI-22D3EE?style=for-the-badge&logo=css3&logoColor=0B1120)](#)
-[![SQLite WAL](https://img.shields.io/badge/SQLite%20WAL-0F172A?style=for-the-badge&logo=sqlite&logoColor=38BDF8)](#)
 [![Docker Ready](https://img.shields.io/badge/Docker-Port%207860-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
 
 <p align="center">
@@ -41,7 +32,7 @@ short_description: 3D vertical scroll discovery for open-source GitHub repos
 **Dev Scroll** transforms traditional GitHub repository browsing into a tactile, zero-clutter **3D vertical scroll experience**. Every reload starts from a fresh randomized discovery seed, automatically translates foreign-language repositories into fluent English, and synthesizes dense documentation into scannable visual cards.
 
 <div align="center">
-  <img src="./frontend/assets/ui-showcase-3d.svg" alt="Dev Scroll 3D Dark Mode, Mobile Snap Feed, and Light Webpage Docs Showcase" width="100%" />
+  <img src="frontend/assets/ui-showcase-3d.svg" alt="Dev Scroll 3D Dark Mode, Mobile Snap Feed, and Light Webpage Docs Showcase" width="100%" />
 </div>
 
 ---
@@ -86,7 +77,7 @@ short_description: 3D vertical scroll discovery for open-source GitHub repos
 ## ⚙️ Architecture Pipeline
 
 <div align="center">
-  <img src="./frontend/assets/pipeline-3d.svg" alt="Dev Scroll 4-Stage Real-Time Architecture Pipeline" width="100%" />
+  <img src="frontend/assets/pipeline-3d.svg" alt="Dev Scroll 4-Stage Real-Time Architecture Pipeline" width="100%" />
 </div>
 
 <br />
@@ -118,7 +109,8 @@ short_description: 3D vertical scroll discovery for open-source GitHub repos
 ### Option 1 — Run with Docker *(Matches Hugging Face Spaces)*
 
 ```bash
-cd github-reels
+git clone https://github.com/abhinishtiwari/Devscroll.git
+cd Devscroll
 docker build -t dev-scroll .
 docker run -p 7860:7860 dev-scroll
 ```
@@ -128,7 +120,8 @@ Open **http://localhost:7860** in your browser.
 ### Option 2 — Run Locally with Python
 
 ```powershell
-cd github-reels
+git clone https://github.com/abhinishtiwari/Devscroll.git
+cd Devscroll
 python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
