@@ -90,18 +90,18 @@
     <!-- Copyable Code Card -->
     <rect x="22" y="148" width="286" height="68" rx="12" fill="#0F172A"/>
     <text x="36" y="170" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">$ docker build -t dev-scroll .</text>
-    <text x="36" y="190" font-family="Consolas, monospace" font-size="11" fill="#A5B4FC">$ docker run -p 7860:7860 dev-scroll</text>
+    <text x="36" y="190" font-family="Consolas, monospace" font-size="11" fill="#A5B4FC">$ docker run -p 8000:8000 dev-scroll</text>
     <rect x="252" y="156" width="46" height="20" rx="6" fill="#1E293B"/>
     <text x="262" y="170" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Copy</text>
 
     <!-- Markdown Table Preview -->
     <rect x="22" y="228" width="286" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
     <line x1="22" y1="254" x2="308" y2="254" stroke="#E2E8F0"/>
-    <text x="34" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Platform</text>
+    <text x="34" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Runtime</text>
     <text x="138" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Port</text>
     <text x="218" y="245" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">Status</text>
-    <text x="34" y="272" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">HF Docker</text>
-    <text x="138" y="272" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">7860</text>
+    <text x="34" y="272" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Docker</text>
+    <text x="138" y="272" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">8000</text>
     <text x="218" y="272" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#059669">● Ready</text>
   </g>
 

@@ -5,20 +5,20 @@
 <br />
 <br />
 
-[![Live on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20Space-Dev%20Scroll-6366F1?style=for-the-badge&labelColor=0B1120)](https://abhinishtiwari-devscroll.hf.space)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Devscroll-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinishtiwari/Devscroll)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![3D CSS & Vanilla JS](https://img.shields.io/badge/3D%20Perspective%20UI-22D3EE?style=for-the-badge&logo=css3&logoColor=0B1120)](#)
-[![Docker Ready](https://img.shields.io/badge/Docker-Port%207860-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
+[![SQLite WAL](https://img.shields.io/badge/SQLite%20WAL-0F172A?style=for-the-badge&logo=sqlite&logoColor=38BDF8)](#)
+[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
 
 <p align="center">
-  <b><a href="https://abhinishtiwari-devscroll.hf.space">🚀 Launch Live App</a></b>
-  &nbsp;•&nbsp;
   <a href="#-3d-interface-showcase">🧊 3D Showcase</a>
   &nbsp;•&nbsp;
   <a href="#-signature-capabilities">✨ Features</a>
   &nbsp;•&nbsp;
   <a href="#-architecture-pipeline">⚙️ Architecture</a>
+  &nbsp;•&nbsp;
+  <a href="#-controls--keyboard-shortcuts">🎮 Controls</a>
   &nbsp;•&nbsp;
   <a href="#-quick-start--docker">🐳 Quick Start &amp; Docker</a>
 </p>
@@ -87,7 +87,7 @@
 | **3D Frontend** | HTML5, CSS3 `perspective` + `scroll-snap`, Vanilla JS | 60fps card snapping, reactive 3D pointer tilt, XSS-safe Webpage README renderer, Dark/Light theme engine |
 | **API Backend** | Python 3.12, FastAPI, `httpx` (Async/Parallel) | Rotating 8-bucket GitHub discovery, zero-quota raw README fetching, parallel language & contributor enrichment |
 | **Translation** | `translation_service.py` | Chunked parallel translation to English that shields fenced code blocks, inline code, and links |
-| **Persistence** | SQLite (`WAL` mode) + SQLAlchemy 2.0 | High-concurrency local/container TTL caching for repositories, READMEs, and visual summaries |
+| **Persistence** | SQLite (`WAL` mode) + SQLAlchemy 2.0 | High-concurrency TTL caching for repositories, READMEs, and visual summaries |
 
 ---
 
@@ -106,18 +106,7 @@
 
 ## 🐳 Quick Start & Docker
 
-### Option 1 — Run with Docker *(Matches Hugging Face Spaces)*
-
-```bash
-git clone https://github.com/abhinishtiwari/Devscroll.git
-cd Devscroll
-docker build -t dev-scroll .
-docker run -p 7860:7860 dev-scroll
-```
-
-Open **http://localhost:7860** in your browser.
-
-### Option 2 — Run Locally with Python
+### Option 1 — Run Locally with Python
 
 ```powershell
 git clone https://github.com/abhinishtiwari/Devscroll.git
@@ -128,14 +117,19 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 
 Open **http://127.0.0.1:8000** in your browser.
 
-### Option 3 — Free Cloud Deployment on Hugging Face Spaces
+### Option 2 — Run with Docker
 
-1. Create a new **Docker** Space on [Hugging Face Spaces](https://huggingface.co/new-space) (Free `CPU basic` tier).
-2. Upload `backend/`, `frontend/`, `Dockerfile`, `requirements.txt`, and `README.md` to the Space root.
-3. Hugging Face automatically builds the `Dockerfile` on port `7860` and publishes your app at `https://<your-username>-dev-scroll.hf.space`.
+```bash
+git clone https://github.com/abhinishtiwari/Devscroll.git
+cd Devscroll
+docker build -t dev-scroll .
+docker run -p 8000:8000 dev-scroll
+```
+
+Open **http://localhost:8000** in your browser.
 
 <details>
-<summary><b>🔑 Optional Environment Variables (<code>.env</code> or Space Secrets)</b></summary>
+<summary><b>🔑 Optional Environment Variables (<code>.env</code>)</b></summary>
 
 <br />
 
@@ -154,9 +148,9 @@ Dev Scroll works **out of the box with zero API keys**. You can optionally add k
 ## 📂 Project Structure
 
 ```text
-github-reels/
+Devscroll/
 ├── backend/
-│   ├── main.py                  # FastAPI app, HF CSP headers & static routes
+│   ├── main.py                  # FastAPI entry point, security headers & static routes
 │   ├── github_service.py        # 8-bucket seeded discovery & zero-quota raw READMEs
 │   ├── translation_service.py   # Code-safe universal -> English translation engine
 │   ├── ai_service.py            # Visual summary generator + automatic English fallback
@@ -171,9 +165,9 @@ github-reels/
 │   ├── explore.html             # Instant search & randomized grid explorer
 │   ├── repository.html          # Dedicated deep-dive project & Webpage README view
 │   └── about.html               # Platform overview
-├── Dockerfile                   # Hugging Face Spaces container (UID 1000, port 7860)
+├── Dockerfile                   # Production Python 3.12 container (port 8000)
 ├── requirements.txt             # Production Python dependencies
-└── README.md                    # 3D documentation & HF Space configuration
+└── README.md                    # Project documentation & 3D showcase
 ```
 
 ---
