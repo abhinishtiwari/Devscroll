@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -116,3 +116,25 @@ async def serve_repository_detail() -> FileResponse:
 @app.get("/about.html", include_in_schema=False)
 async def serve_about() -> FileResponse:
     return _serve_page("about.html")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def serve_robots(request: Request) -> PlainTextResponse:
+    base = str(request.base_url).rstrip("/")
+    content = f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {base}/sitemap.xml\n"
+    return PlainTextResponse(content, media_type="text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def serve_sitemap(request: Request) -> Response:
+    base = str(request.base_url).rstrip("/")
+    urls = ["/", "/explore", "/about"]
+    items = "".join(
+        f"<url><loc>{base}{path}</loc><changefreq>daily</changefreq><priority>{'1.0' if path == '/' else '0.8'}</priority></url>"
+        for path in urls
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'
+    )
+    return Response(content=xml, media_type="application/xml")
