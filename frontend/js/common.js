@@ -514,7 +514,7 @@ function initCollapsibleSidebar() {
       <span class="fab-menu-icon">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="15" y2="17"/></svg>
       </span>
-      <img src="/assets/logo.svg" alt="" class="fab-brand-logo" />
+      <img src="/assets/logo.png" alt="" class="fab-brand-logo" />
       <span class="fab-brand-text">Dev Scroll</span>
     `;
     openBtn.addEventListener("click", () => {
